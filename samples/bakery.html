@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="description" content="동네 빵집 가상 예시: 오늘 빵이 나오는 시간과 품절 여부를 시간표로 보여 주는 홈페이지">
+<title>밀과소금 | 오늘 빵 나오는 시간</title>
+<link rel="canonical" href="https://ebd30.github.io/dongne-web/samples/bakery.html">
+<meta property="og:type" content="website"><meta property="og:title" content="밀과소금 | 오늘 빵 나오는 시간"><meta property="og:description" content="오븐에서 나오는 시간과 품절 여부를 시간표로 보여 주는 동네 빵집 예시"><meta property="og:url" content="https://ebd30.github.io/dongne-web/samples/bakery.html"><meta property="og:image:alt" content="밀과소금 오늘 빵 시간표 화면"><meta property="og:image" content="https://ebd30.github.io/dongne-web/portfolio-img/bakery-375.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F4EFE6'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23A4481F' font-family='serif' font-weight='800'>밀</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"밀과소금(가상 예시)","openingHours":"Tu-Su 07:30-20:00","address":{"@type":"PostalAddress","streetAddress":"가상로 12","addressLocality":"인천 서구","addressCountry":"KR"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EFE6;--ink:#2B2118;--muted:#6E6257;--line:#D9CFC0;--crust:#A4481F;--ok:#2F6B3A;--soon:#9A6A00;--gone:#757575;
+  /* 모티프: 오븐 시간축(세로 선 + 지금 점선) */--motif-line:2px solid var(--ink);--motif-now:2px dashed var(--crust)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif}
+.top{padding:20px 16px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.top b{font:800 22px "Hahmlet",serif}.top span{color:var(--muted);font-size:14px}
+h1{font:800 30px/1.25 "Hahmlet",serif;margin:8px 16px 4px}.lead{margin:0 16px 20px;color:var(--muted)}
+.day{position:relative;margin:0 16px 120px;border-left:var(--motif-line);padding-left:18px}
+.slot{position:relative;padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.slot time{position:absolute;left:-74px;top:14px;width:48px;text-align:right;font:800 15px "Hahmlet",serif}
+.day{margin-left:78px}
+.slot h2{margin:0;font:700 18px/1.35 "Noto Sans KR";}
+.slot p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.st{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:2px;color:#fff;vertical-align:2px}
+.st.ok{background:var(--ok)}.st.soon{background:var(--soon)}.st.gone{background:var(--gone)}
+.now{position:absolute;left:-26px;right:-16px;height:0;border-top:var(--motif-now)}
+.now::before{content:attr(data-label);position:absolute;left:-52px;top:-11px;background:var(--crust);color:#fff;font-size:12px;font-weight:700;padding:1px 6px}
+.price{font-weight:700;color:var(--ink)}
+.next{margin:0 16px 24px;padding:10px 12px;border:1px solid var(--crust);color:var(--crust);font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.bar a{color:#fff;text-decoration:none;text-align:center;padding:14px 4px;font-weight:700;background:#3A2E24}
+.bar small{grid-column:1/-1;text-align:center;font-size:12px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:var(--ink)}
+footer{margin:0 16px 140px;color:var(--muted);font-size:12px}
+@media(min-width:900px){h1,.lead,.top{max-width:720px;margin-left:auto;margin-right:auto}.day{max-width:640px;margin:0 auto 120px}}
+</style></head><body>
+<header class="top"><b>밀과소금</b><span>월요일 쉼 · 07:30–20:00</span></header>
+<main>
+<h1>오늘 빵 나오는 시간</h1>
+<p class="lead">오븐에서 나오는 순서대로 적었어요. 품절은 바로 고쳐 둡니다.</p>
+<p class="next" id="next">줄이 가장 짧은 때는 <b>오후 3시</b>, 소금빵 두 번째 판이 나와요.</p>
+<div class="day" id="day">
+ <div class="slot" data-h="7.5"><time>07:30</time><h2>식빵 두 가지 <span class="st ok" data-sheet-key="07:30 식빵">있음</span></h2><p>우유식빵 <span class="price">5,500원</span> · 통밀식빵 <span class="price">6,000원</span></p></div>
+ <div class="slot" data-h="9"><time>09:00</time><h2>바게트·깜빠뉴 <span class="st ok">있음</span></h2><p>바게트 <span class="price">4,000원</span> · 무화과 깜빠뉴 <span class="price">7,500원</span></p></div>
+ <div class="slot" data-h="11"><time>11:00</time><h2>소금빵 1판 <span class="st gone" data-sheet-key="11:00 소금빵">품절</span></h2><p>한 판 24개, 1인 4개까지 <span class="price">개당 2,800원</span></p></div>
+ <div class="slot" data-h="13"><time>13:00</time><h2>샌드위치 <span class="st ok">있음</span></h2><p>햄치즈·에그 <span class="price">각 6,500원</span> · 점심 지나면 남은 것만</p></div>
+ <div class="slot" data-h="15"><time>15:00</time><h2>소금빵 2판 <span class="st soon" data-sheet-key="15:00 소금빵">곧 나와요</span></h2><p>줄이 가장 짧은 시간이에요</p></div>
+ <div class="slot" data-h="17"><time>17:00</time><h2>내일 식빵 예약 마감</h2><p>전화로 개수만 알려 주세요</p></div>
+ <div class="slot" data-h="19.5"><time>19:30</time><h2>남은 빵 2개 묶음</h2><p>그날 남은 것만 <span class="price">묶음 5,000원</span></p></div>
+</div>
+</main>
+<footer>밀과소금은 동네웹공방이 만든 가상 빵집 예시입니다. 시간·가격은 사장님이 구글 시트에서 바꾸면 바로 반영되게 만듭니다.</footer>
+<nav class="bar" aria-label="빠른 연락"><a href="tel:0000000000">전화하기</a><a href="https://map.kakao.com/">길찾기</a><small>인천 서구 가상로 12 · 1층 초록 차양</small></nav>
+<script>(function(){var d=new Date(),h=d.getHours()+d.getMinutes()/60,s=[].slice.call(document.querySelectorAll('.slot')),t=null;s.forEach(function(e){if(parseFloat(e.dataset.h)<=h)t=e});var n=document.createElement('div');n.className='now';n.dataset.label=(h<7.5||h>=20)?'문 닫음':'지금';if(t){t.after(n)}else{s[0].before(n)}
+ var paint=function(){document.querySelectorAll('.st[data-sheet-key]').forEach(function(e){var v=e.textContent.trim();e.className='st '+(v.indexOf('품절')>-1?'gone':v.indexOf('있음')>-1?'ok':'soon')})};
+ new MutationObserver(paint).observe(document.getElementById('day'),{subtree:true,characterData:true,childList:true});})();</script>
+<script src="js/sheet-content.js" data-sheet="data/bakery-sheet.csv" defer></script>
+</body></html>
