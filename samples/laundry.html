@@ -1,0 +1,144 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="description" content="동네 세탁소 가상 예시: 수거 예약, 세탁 진행 알림, 가격을 앱 화면처럼 보여 주는 홈페이지">
+<title>맑음세탁 | 맡기면 다 됐을 때 알려 드려요</title>
+<link rel="canonical" href="https://ebd30.github.io/dongne-web/samples/laundry.html">
+<meta property="og:type" content="website"><meta property="og:title" content="맑음세탁 | 맡기면 다 됐을 때 알려 드려요"><meta property="og:description" content="문 앞 수거, 진행 알림, 미리 보는 가격 — 동네 세탁소 홈페이지 예시">
+<meta property="og:url" content="https://ebd30.github.io/dongne-web/samples/laundry.html"><meta property="og:image" content="https://ebd30.github.io/dongne-web/portfolio-img/laundry-375.png"><meta property="og:image:alt" content="맑음세탁 휴대폰 화면: 다림질 사진 위 큰 제목">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23127C6B'/><path d='M20 36a12 12 0 0 0 24 0c0-8-12-20-12-20S20 28 20 36z' fill='%23fff'/></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DryCleaningOrLaundry","name":"맑음세탁(가상 예시)","openingHours":"Mo-Sa 08:00-21:00","address":{"@type":"PostalAddress","streetAddress":"가상로 56 1층","addressLocality":"인천 서구","addressCountry":"KR"},"priceRange":"₩2,000~₩15,000"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<!--
+  스타일: 핀테크 앱 랜딩 스타일 실측(Designlang + 내장 브라우저 계산값) — 큰 둥근 판 32px, 판 위 흰 UI 카드 16px, 굵은 제목 28~36px·자간 -0.02em, 회색 글자, 강조색 한 가지, 넓은 여백.
+  바꾼 것(대표 지시 "색이랑 글꼴만 다르게"): 파랑 → 청록 #127C6B, 전용 글꼴 → Gothic A1. 이름·로고·문구·사진은 전부 우리 것.
+  대비: ink/white 15.97 · muted/white 5.84 · muted/panel 5.33 · accent/white 5.10 · accent/panel 4.65 · 흰/accent 5.10 · chip/tint 6.17 · warn/연주황 4.6 이상
+-->
+<style>
+:root{
+  --bg:#FFFFFF;--panel:#F3F5F4;--ink:#1D2321;--ink-2:#3A423F;--muted:#5E6763;--line:#E4E8E6;
+  --accent:#127C6B;--on-accent:#FFFFFF;--tint:#EAF5F2;--chip:#0D6656;--warn:#A34A16;
+  --f:'Gothic A1',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --fs-hero:30px;--fs-h2:28px;--fs-h3:20px;--fs-body:16px;--fs-small:14px;--ls:-.02em;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--sec:96px;--pad:20px;--max:1040px;
+  --r-panel:32px;
+  /* 모티프: 물방울 — 로고·진행 점·판 모서리 장식에 같은 모양 */--motif-drop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 14a7 7 0 0 0 14 0c0-5-7-12-7-12S5 9 5 14z' fill='%23127C6B'/%3E%3C/svg%3E");--motif-track:2px solid var(--accent);--r-card:16px;--r-pill:999px;--shadow:0 8px 24px rgba(29,35,33,.08)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:var(--fs-body);line-height:1.6;letter-spacing:var(--ls);word-break:keep-all;overflow-wrap:break-word;padding-bottom:112px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+header{position:sticky;top:0;z-index:8;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.5) blur(8px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:19px}
+.logo svg{width:22px;height:22px}
+.hdr-tel{font-size:var(--fs-small);font-weight:600;color:var(--ink-2);padding:8px 12px;background:var(--panel);border-radius:var(--r-pill)}
+/* 첫 화면: 둥근 사진 판 + 아래쪽 흰 제목 */
+.hero{position:relative;margin-top:var(--s1);border-radius:var(--r-panel);overflow:hidden;aspect-ratio:3/4;max-height:640px;background:var(--ink)}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(16,20,19,.78))}
+.hero h1{position:absolute;z-index:1;left:var(--s3);right:var(--s3);bottom:56px;text-align:left;color:#fff;font-size:var(--fs-hero);font-weight:800;line-height:1.35}
+.hero p{position:absolute;z-index:1;left:var(--s3);right:var(--s3);bottom:var(--s3);text-align:left;color:rgba(255,255,255,.88);font-size:var(--fs-small)}
+.info{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:var(--s2)}
+.info span{font-size:13px;font-weight:600;color:var(--ink-2);background:var(--panel);border-radius:var(--r-pill);padding:6px 12px}
+/* 큰 제목 구간 */
+.lead{padding:var(--sec) 0 var(--s4)}
+.lead h2{font-size:var(--fs-h2);font-weight:800;line-height:1.4}
+/* 기능 판: 회색 둥근 판 + 떠 있는 흰 카드 */
+.feat{padding-bottom:var(--sec)}
+.stage{position:relative;background:var(--panel);border-radius:var(--r-panel);padding:var(--s6) var(--s3);display:flex;flex-direction:column;gap:var(--s1);align-items:stretch}
+.stage::before{content:"";position:absolute;top:18px;right:22px;width:20px;height:20px;background:var(--motif-drop) center/contain no-repeat;opacity:.9}
+.ui{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);padding:var(--s2) 18px}
+.ui small{display:block;font-size:12px;color:var(--muted)}
+.ui strong{display:block;font-size:19px;font-weight:800;margin-top:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:var(--s1)}
+.chip{font-size:12px;font-weight:800;color:var(--chip);background:var(--tint);border-radius:var(--r-pill);padding:4px 10px;white-space:nowrap}
+.chip.warn{color:var(--warn);background:#FBEDE4}
+.steps{display:flex;justify-content:space-between;position:relative;margin-top:var(--s2)}
+.steps::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:12px;width:calc(50% - 12px);top:11px;height:2px;background:var(--accent)}
+.steps li{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--muted);width:33%}
+.steps li i{display:block;width:24px;height:24px;margin:0 auto 4px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.steps li.on i{background:#fff var(--motif-drop) center/16px no-repeat;border:var(--motif-track)}
+.steps li.on{color:var(--ink);font-weight:600}
+.price li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.price li:last-child{border-bottom:0}
+.price b{font-weight:800}
+.feat h3{font-size:var(--fs-h3);font-weight:800;margin-top:var(--s3)}
+.feat .desc{color:var(--muted);font-size:15px;margin-top:6px;line-height:1.65}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:var(--s3);min-height:48px;padding:6px 6px 6px 18px;border-radius:var(--r-pill);background:var(--panel);font-weight:800;font-size:15px}
+.pill i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:16px}
+/* 가게 정보 */
+.shop{background:var(--panel);border-radius:var(--r-panel);padding:var(--s4) var(--s3);margin-bottom:var(--sec)}
+.shop h2{font-size:22px;font-weight:800}
+.shop dl{display:grid;grid-template-columns:auto 1fr;gap:10px var(--s2);margin-top:var(--s3);font-size:15px}
+.shop dt{color:var(--muted)}
+.shop dd{font-weight:600}
+footer{padding:var(--s4) 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+/* 떠 있는 전화 버튼 */
+.cta{position:fixed;left:var(--pad);right:var(--pad);bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:var(--s1);max-width:520px;margin:0 auto}
+.cta a{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-card);font-weight:800;font-size:16px}
+.cta .call{background:var(--accent);color:var(--on-accent);flex:2}
+.cta .map{background:var(--panel);color:var(--ink)}
+/* 스크롤 등장 — 스크립트가 있을 때만 숨김 */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@media (min-width:768px){
+ :root{--fs-hero:48px;--fs-h2:40px;--sec:140px}
+ .hero{aspect-ratio:16/9}
+ .feat .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s6);align-items:center}
+ .feat h3{margin-top:0;font-size:28px}
+ .stage{padding:var(--s6)}
+}
+</style></head><body>
+<script>document.documentElement.classList.add('js')</script>
+<header><div class="wrap"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#127C6B"/><path d="M20 36a12 12 0 0 0 24 0c0-8-12-20-12-20S20 28 20 36z" fill="#fff"/></svg>맑음세탁</span><a class="hdr-tel" href="tel:0000000000">전화</a></div></header>
+<main>
+ <div class="wrap">
+  <section class="hero"><picture><source type="image/webp" srcset="img/laundry/r/1-480.webp 480w, img/laundry/r/1-800.webp 800w" sizes="(min-width: 860px) 50vw, 100vw"><img src="img/laundry/r/1-800.jpg" srcset="img/laundry/r/1-480.jpg 480w, img/laundry/r/1-800.jpg 800w" sizes="(min-width: 860px) 50vw, 100vw" width="800" height="1287" alt="세탁소에서 셔츠를 다림질하는 모습" fetchpriority="high" fetchpriority="high" decoding="async"></picture><h1>맡기고 잊으세요<br>다 되면 알려 드려요</h1><p>동네 세탁소 맑음세탁</p></section>
+  <p class="info"><span>월~토 8~21시</span><span>일요일 쉼</span><span>셔츠 2,000원부터</span><span>가상로 56</span></p>
+ </div>
+
+ <section class="lead"><div class="wrap rv"><h2>세탁소 가는 길을<br>한 번으로 줄였어요</h2></div></section>
+
+ <section class="feat"><div class="wrap">
+  <div class="stage rv" aria-hidden="true">
+   <div class="ui"><div class="row"><div><small>내일 오전 9~11시</small><strong>문 앞 수거 예약됨</strong></div><span class="chip">예약 완료</span></div></div>
+   <div class="ui"><small>맡길 옷</small><div class="row" style="margin-top:4px"><span>셔츠 3 · 코트 1</span><b>15,000원</b></div></div>
+  </div>
+  <div class="rv"><h3>문 앞에 걸어 두시면 가져가요</h3><p class="desc">전화로 시간을 정하면 2km 안은 수거비를 받지 않아요. 집에 안 계셔도 문고리에 걸어 두시면 돼요.</p><a class="pill" href="tel:0000000000">수거 예약 <i aria-hidden="true">→</i></a></div>
+ </div></section>
+
+ <section class="feat"><div class="wrap">
+  <div class="stage rv" aria-hidden="true">
+   <div class="ui"><div class="row"><div><small>12월 1일 맡긴 옷</small><strong>코트 세탁 중</strong></div><span class="chip">내일 완료</span></div>
+    <ol class="steps"><li class="on"><i></i>맡김</li><li class="on"><i></i>세탁 중</li><li><i></i>찾아가세요</li></ol></div>
+   <div class="ui"><div class="row"><span>셔츠 3벌 다 됐어요</span><span class="chip warn">찾으러 오세요</span></div></div>
+  </div>
+  <div class="rv"><h3>다 되면 문자로 알려 드려요</h3><p class="desc">“언제 찾으러 가지?” 기다리지 않아도 돼요. 세탁이 끝나는 날 문자를 보내 드리고, 찾아가실 때까지 30일 보관해요.</p></div>
+ </div></section>
+
+ <section class="feat"><div class="wrap">
+  <div class="stage rv">
+   <div class="ui"><small>맡기기 전에 보는 가격</small>
+    <ul class="price"><li><span>와이셔츠</span><b>2,000원</b></li><li><span>바지·치마</span><b>4,000원</b></li><li><span>패딩</span><b>12,000원</b></li><li><span>코트</span><b>9,000원</b></li><li><span>이불(퀸)</span><b>15,000원</b></li></ul></div>
+  </div>
+  <div class="rv"><h3>가격은 맡기기 전에 정해요</h3><p class="desc">얼룩·수선처럼 추가가 생기면 먼저 전화로 여쭤보고 진행해요. 말씀 없이 금액이 늘지 않아요.</p></div>
+ </div></section>
+
+ <div class="wrap">
+  <section class="shop rv" aria-labelledby="shopt"><h2 id="shopt">맑음세탁</h2>
+   <dl><dt>영업</dt><dd>월~토 08:00~21:00 · 일요일 쉼</dd><dt>주소</dt><dd>인천 서구 가상로 56, 1층</dd><dt>수거</dt><dd>2km 안 수거비 0원 · 전화로 예약</dd><dt>보관</dt><dd>완료 후 30일</dd></dl>
+  </section>
+  <footer>맑음세탁은 동네웹공방이 AI 도구로 만든 가상 세탁소 예시입니다. 앱 화면처럼 보이는 그림은 설명용이에요. 사진: Unsplash</footer>
+ </div>
+</main>
+<nav class="cta" aria-label="빠른 연락"><a class="call" href="tel:0000000000">전화로 수거 예약</a><a class="map" href="https://map.kakao.com/">길찾기</a></nav>
+<script>
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});els.forEach(function(e){io.observe(e)})})();
+</script>
+</body></html>

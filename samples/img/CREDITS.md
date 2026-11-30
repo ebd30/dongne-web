@@ -29,3 +29,5 @@
 | samples/img/florist/4.jpg | https://unsplash.com/photos/1587317996237-eddd7e834d84 (images.unsplash.com/photo-1587317996237-eddd7e834d84) |
 | samples/img/florist/5.jpg | https://unsplash.com/photos/1622658641558-235f26dd270b (images.unsplash.com/photo-1622658641558-235f26dd270b) |
 | samples/img/florist/6.jpg | https://unsplash.com/photos/1497276236755-0f85ba99a126 (images.unsplash.com/photo-1497276236755-0f85ba99a126) |
+| samples/img/laundry/1.jpg | https://unsplash.com/photos/1765015981416-22180f61400a (images.unsplash.com/photo-1765015981416-22180f61400a) |
+| samples/img/laundry/2.jpg | https://unsplash.com/photos/1765015981399-8d024b928fb2 (images.unsplash.com/photo-1765015981399-8d024b928fb2) |
