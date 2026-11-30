@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B 질문 하나형 — 모란꽃방</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_florist-base.css">
+<style>
+.brand{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px}
+.brand b{font-family:var(--f-head);font-size:20px}
+.q{padding:var(--s4) 0 var(--s3)}
+.q h1{font-family:var(--f-head);font-weight:900;font-size:var(--fs-display);line-height:1.2}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1)}
+.picks button{font:inherit;min-height:64px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;border-radius:0;cursor:pointer}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.answer{display:grid;grid-template-columns:120px 1fr;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:2px solid var(--ink)}
+.answer img{aspect-ratio:3/4;object-fit:cover}
+.answer h2{font-family:var(--f-head);font-size:22px}
+.answer .price{margin-top:var(--s1);font-size:28px;font-weight:700;color:var(--accent)}
+.answer p{font-size:15px;color:var(--muted);margin-top:var(--s1)}
+details{margin:var(--sec) 0 var(--s4);border-top:1px solid var(--line)}
+summary{padding:var(--s2) 0;font-weight:700;cursor:pointer}
+details li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts{font-size:14px;color:var(--muted)}
+</style></head><body>
+<div class="wrap">
+ <header class="brand"><b>모란꽃방</b><span>화~일 10~20시</span></header>
+ <section class="q"><h1>누구에게<br>주실 꽃이에요?</h1></section>
+ <div class="picks" role="group" aria-label="받는 분 고르기">
+  <button aria-pressed="true" data-k="0">부모님</button><button aria-pressed="false" data-k="1">연인</button>
+  <button aria-pressed="false" data-k="2">가게 개업</button><button aria-pressed="false" data-k="3">나에게</button>
+ </div>
+ <div class="answer" aria-live="polite"><img id="ai" src="../img/florist/3.jpg" alt=""><div><h2 id="at">보통 꽃다발</h2><p class="price" id="ap">50,000원</p><p id="ad">카네이션 대신 오래가는 장미와 리시안셔스로 묶어요.</p></div></div>
+ <details><summary>전체 가격 보기</summary><ul><li><span>작은 꽃다발</span><b>30,000원</b></li><li><span>보통 꽃다발</span><b>50,000원</b></li><li><span>큰 꽃다발</span><b>80,000원</b></li><li><span>개업 화분</span><b>70,000원부터</b></li></ul></details>
+ <p class="facts">꽃길로 12, 1층 · 월요일 쉼 · 찾으러 오시기 2시간 전에 전화 주세요.</p>
+</div>
+<nav class="bar"><a href="tel:010-0234-5678">전화 주문</a><a href="#map">오시는 길</a></nav>
+<script>
+const D=[["보통 꽃다발","50,000원","카네이션 대신 오래가는 장미와 리시안셔스로 묶어요.","3"],["작은 꽃다발","30,000원","손에 쥐기 좋은 크기, 종이 포장에 리본 하나.","1"],["개업 화분","70,000원부터","물 주기 쉬운 식물로, 리본 문구는 전화로 받아요.","2"],["한 송이","4,000원부터","오늘 들어온 꽃 중에 골라 한 송이만 싸 드려요.","4"]];
+document.querySelectorAll('.picks button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.picks button').forEach(x=>x.setAttribute('aria-pressed',x===b));const d=D[b.dataset.k];at.textContent=d[0];ap.textContent=d[1];ad.textContent=d[2];ai.src='../img/florist/'+d[3]+'.jpg'});
+</script>
+</body></html>

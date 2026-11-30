@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 도감형 — 모란꽃방</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_florist-base.css">
+<style>
+.top{padding:var(--s4) 0 var(--s3);border-bottom:2px solid var(--ink)}
+.top h1{font-family:var(--f-head);font-weight:900;font-size:var(--fs-display);line-height:1.15}
+.top p{margin-top:var(--s1);color:var(--muted)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px var(--s2);margin-top:var(--s3);font-size:15px}
+.facts dt{font-weight:700}
+.today{display:flex;justify-content:space-between;align-items:baseline;margin:var(--s4) 0 var(--s2)}
+.today h2{font-family:var(--f-head);font-size:var(--fs-h2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s2)}
+.spec img{aspect-ratio:3/4;object-fit:cover}
+.tag{border:1px solid var(--ink);border-top:0;padding:var(--s1) 10px;background:var(--bg)}
+.tag .no{font-size:12px;color:var(--muted)}
+.tag b{display:block;font-family:var(--f-head);font-size:18px}
+.tag .row{display:flex;justify-content:space-between;font-size:14px}
+.out{color:var(--accent);font-weight:700}
+.sizes{margin:var(--sec) 0 var(--s4)}
+.sizes li{display:flex;justify-content:space-between;padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+</style></head><body>
+<div class="wrap">
+ <header class="top"><h1>모란꽃방</h1><p>오늘 들어온 꽃을 한 송이씩 이름표 붙여 놓았어요.</p>
+ <dl class="facts"><dt>영업</dt><dd>화~일 10~20시 · 월요일 쉼</dd><dt>위치</dt><dd>꽃길로 12, 1층</dd><dt>꽃다발</dt><dd>3만 원부터</dd></dl></header>
+ <div class="today"><h2>오늘의 진열장</h2><span class="label">12월 1일 기준</span></div>
+ <ul class="grid">
+  <li class="spec"><img src="../img/florist/2.jpg" alt="유리병에 꽂은 주황 백합"><div class="tag"><span class="no">01</span><b>주황 백합</b><div class="row"><span>한 송이 6,000원</span><span>7일</span></div></div></li>
+  <li class="spec"><img src="../img/florist/4.jpg" alt="흰 양귀비"><div class="tag"><span class="no">02</span><b>흰 양귀비</b><div class="row"><span>한 송이 4,000원</span><span>4일</span></div></div></li>
+  <li class="spec"><img src="../img/florist/6.jpg" alt="분홍 작약과 수레국화"><div class="tag"><span class="no">03</span><b>분홍 작약</b><div class="row"><span class="out">오늘 다 나갔어요</span><span>5일</span></div></div></li>
+  <li class="spec"><img src="../img/florist/5.jpg" alt="종이에 싼 말린 꽃다발"><div class="tag"><span class="no">04</span><b>말린 꽃 한 줌</b><div class="row"><span>15,000원</span><span>오래</span></div></div></li>
+ </ul>
+ <ol class="sizes"><li><span>작은 꽃다발</span><b>30,000원</b></li><li><span>보통 꽃다발</span><b>50,000원</b></li><li><span>큰 꽃다발</span><b>80,000원</b></li></ol>
+</div>
+<nav class="bar"><a href="tel:010-0234-5678">전화 주문</a><a href="#map">오시는 길</a></nav>
+</body></html>

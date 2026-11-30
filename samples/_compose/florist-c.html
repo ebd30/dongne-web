@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C 대화형 — 모란꽃방</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_florist-base.css">
+<style>
+.head{padding:var(--s4) 0 var(--s3);border-bottom:1px solid var(--line)}
+.head h1{font-family:var(--f-head);font-weight:900;font-size:var(--fs-display)}
+.head p{color:var(--muted);font-size:15px}
+.talk{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) 0}
+.say{max-width:82%;padding:12px 14px;line-height:1.6}
+.you{align-self:flex-end;border:1px solid var(--ink)}
+.me{align-self:flex-start;background:var(--surface)}
+.me b{color:var(--accent)}
+.who{font-size:12px;color:var(--muted);margin-bottom:2px}
+.you .who{text-align:right}
+.pic{align-self:flex-start;width:62%}
+</style></head><body>
+<div class="wrap">
+ <header class="head"><h1>모란꽃방</h1><p>꽃길로 12, 1층 · 화~일 10~20시 · 월요일 쉼</p></header>
+ <div class="talk">
+  <div class="say you"><div class="who">손님</div>꽃다발은 얼마부터 있어요?</div>
+  <div class="say me"><div class="who">모란꽃방</div>작은 건 <b>3만 원</b>, 보통 <b>5만 원</b>, 큰 건 <b>8만 원</b>이에요.</div>
+  <img class="pic" src="../img/florist/3.jpg" alt="보통 꽃다발 예시">
+  <div class="say you"><div class="who">손님</div>오늘 바로 찾아갈 수 있어요?</div>
+  <div class="say me"><div class="who">모란꽃방</div>찾으러 오시기 <b>2시간 전</b>에 전화 주시면 묶어 둘게요.</div>
+  <div class="say you"><div class="who">손님</div>배달도 돼요?</div>
+  <div class="say me"><div class="who">모란꽃방</div>가게에서 3km 안은 <b>5,000원</b>에 직접 가져다드려요.</div>
+  <div class="say you"><div class="who">손님</div>꽃은 며칠이나 가요?</div>
+  <div class="say me"><div class="who">모란꽃방</div>물을 이틀에 한 번 갈아 주시면 대부분 일주일은 가요.</div>
+ </div>
+</div>
+<nav class="bar"><a href="tel:010-0234-5678">전화 주문</a><a href="#map">오시는 길</a></nav>
+</body></html>

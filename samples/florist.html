@@ -1,0 +1,160 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="description" content="동네 꽃집 가상 예시: 누구에게 언제 줄 꽃인지 두 가지만 고르면 꽃과 가격, 전화로 말할 주문 내용이 정리되는 홈페이지">
+<title>모란꽃방 | 누구에게 주실 꽃이에요?</title>
+<link rel="canonical" href="https://ebd30.github.io/dongne-web/samples/florist.html">
+<meta property="og:type" content="website"><meta property="og:title" content="모란꽃방 | 누구에게 주실 꽃이에요?"><meta property="og:description" content="두 가지만 고르면 꽃·가격·주문 내용이 정리되는 동네 꽃집 홈페이지 예시">
+<meta property="og:url" content="https://ebd30.github.io/dongne-web/samples/florist.html"><meta property="og:image" content="https://ebd30.github.io/dongne-web/portfolio-img/florist-375.png"><meta property="og:image:alt" content="모란꽃방 휴대폰 화면: 누구에게 주실 꽃인지 고르는 첫 화면">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23FFFFFF'/><text x='32' y='45' font-size='36' text-anchor='middle' fill='%23B2341A' font-family='serif' font-weight='900'>모</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Florist","name":"모란꽃방(가상 예시)","openingHours":"Tu-Su 10:00-20:00","address":{"@type":"PostalAddress","streetAddress":"가상로 34 1층","addressLocality":"인천 서구","addressCountry":"KR"},"priceRange":"₩4,000~₩80,000"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<!--
+  디자인 시스템: company/design/systems/florist.md (DESIGN.md 형식)
+  레퍼런스 토큰: Dembrandt·Designlang로 Tonic Blooms·The Naked Florist·Aoyama Flower Market 추출 → 크림 바탕·짙은 고동 글자·주홍 한 색·각진 버튼
+  구성: S5 질문 하나형(질문 두 개 → 주문 문장 완성). 비교안 _compose/florist-compare.png
+  대비: ink/bg(흰) 14.75 · muted/bg 6.51 · muted/surface 5.27 · accent/bg 6.18 · accent/surface 5.00 · 흰/accent 6.18
+-->
+<style>
+:root{
+  --bg:#FFFFFF;--surface:#F0E6D6;--ink:#3B2212;--muted:#6E5A4B;--line:#E2D6C4;--accent:#B2341A;--on-accent:#FFFFFF;
+  --f-head:'Noto Serif KR','AppleMyungjo','Batang',serif;--f-body:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --fs-display:38px;--fs-h2:26px;--fs-body:17px;--fs-small:15px;--fs-label:13px;--lh:1.7;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--sec:64px;--pad:16px;--max:560px;--btn-h:52px;
+  /* 모티프: 꽃다발 리본 — 고른 칸 아래 주홍 띠, 질문 번호 */--motif-ribbon:inset 0 -4px 0 var(--accent)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--fs-body);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;padding-bottom:96px}
+h1,h2,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;padding-top:var(--s2);padding-bottom:var(--s2)}
+.logo{font-family:var(--f-head);font-weight:900;font-size:22px}
+.hours{font-size:14px;color:var(--muted)}
+.q{padding-top:var(--s3)}
+.qno{display:inline-block;font-size:var(--fs-label);font-weight:700;color:var(--accent);margin-bottom:var(--s1)}
+h1,.q h2{font-family:var(--f-head);font-weight:900;line-height:1.2}
+h1{font-size:var(--fs-display)}
+.q h2{font-size:var(--fs-h2)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);margin-top:var(--s3)}
+.picks button{font:inherit;font-weight:700;min-height:60px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer;padding:0 var(--s1)}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:var(--motif-ribbon)}
+.answer{margin-top:var(--s3);border-top:2px solid var(--ink);padding-top:var(--s3)}
+.answer figure{position:relative}
+.answer img{aspect-ratio:4/5;object-fit:cover;background:var(--surface)}
+.answer figcaption{font-size:var(--fs-label);color:var(--muted);margin-top:6px}
+.q .answer h2.item{font-family:var(--f-head);font-size:24px;font-weight:700;margin:var(--s2) 0 0}
+.answer .desc{color:var(--muted);font-size:var(--fs-small);margin-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.opts button{font:inherit;font-size:var(--fs-small);min-height:48px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer}
+.opts button b{display:block;font-size:17px}
+.opts button[aria-pressed=true]{border-color:var(--ink);box-shadow:var(--motif-ribbon)}
+.price{font-size:30px;font-weight:700;color:var(--accent);margin-top:var(--s2)}
+.q2{margin-top:var(--sec)}
+.q2 .picks{grid-template-columns:1fr}
+.q2 .picks button{text-align:left;padding:0 var(--s2);display:flex;justify-content:space-between;align-items:center}
+.q2 .picks small{font-weight:400;font-size:14px;opacity:.85}
+.memo{margin-top:var(--sec);background:var(--surface);padding:var(--s3) var(--s2)}
+.memo .qno{color:var(--muted)}
+.memo p{font-family:var(--f-head);font-weight:700;font-size:21px;line-height:1.55}
+.memo p em{font-style:normal;color:var(--accent)}
+.memo .acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);margin-top:var(--s3)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:var(--btn-h);font:inherit;font-weight:700;border-radius:0;cursor:pointer}
+.btn-ink{background:var(--ink);color:var(--bg);border:0}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.memo .tip{font-size:14px;color:var(--muted);margin-top:var(--s2)}
+.all{margin-top:var(--sec);border-top:1px solid var(--line)}
+.all summary{padding:var(--s2) 0;font-weight:700;cursor:pointer;min-height:48px}
+.all li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--fs-small)}
+.visit{margin-top:var(--s6)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--s2);font-size:var(--fs-small)}
+.visit dt{font-weight:700}
+footer{margin-top:var(--s6);padding:var(--s3) 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bar .row{display:grid;grid-template-columns:1fr 1fr}
+.bar a{min-height:52px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.bar a:first-child{background:var(--ink);color:var(--bg)}
+.bar small{display:block;text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:768px){:root{--fs-display:48px}.answer .card{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);align-items:start}.q .answer h2.item{margin-top:0}}
+@media (prefers-reduced-motion:no-preference){.answer img{transition:opacity .2s}}
+</style></head><body>
+<header><div class="wrap"><span class="logo">모란꽃방</span><span class="hours">화~일 10~20시 · 월 쉼</span></div></header>
+<main class="wrap">
+ <section class="q" aria-labelledby="q1">
+  <span class="qno">질문 1 / 2</span>
+  <h1 id="q1">누구에게<br>주실 꽃이에요?</h1>
+  <div class="picks" role="group" aria-label="받는 분" id="who">
+   <button type="button" aria-pressed="true" data-k="parent">부모님</button>
+   <button type="button" aria-pressed="false" data-k="love">연인·친구</button>
+   <button type="button" aria-pressed="false" data-k="shop">가게 개업</button>
+   <button type="button" aria-pressed="false" data-k="me">나에게</button>
+  </div>
+  <div class="answer" aria-live="polite">
+   <div class="card">
+    <figure><img id="pic" src="img/florist/3.jpg" width="720" height="1080" alt="분홍 장미와 리시안셔스를 섞은 보통 크기 꽃다발"><figcaption>사진은 예시예요. 그날 들어온 꽃으로 비슷하게 묶어요.</figcaption></figure>
+    <div>
+     <h2 id="name" class="item">장미 꽃다발</h2>
+     <p class="desc" id="desc">카네이션보다 오래가는 장미와 리시안셔스로 묶어요.</p>
+     <div class="opts" role="group" aria-label="크기" id="opts"></div>
+     <p class="price" id="price">50,000원</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="q q2" aria-labelledby="q2t">
+  <span class="qno">질문 2 / 2</span>
+  <h2 id="q2t">언제 받으세요?</h2>
+  <div class="picks" role="group" aria-label="받는 방법" id="when">
+   <button type="button" aria-pressed="true" data-k="today">오늘 찾으러 갈게요 <small>2시간 전 전화</small></button>
+   <button type="button" aria-pressed="false" data-k="later">다른 날 찾으러 갈게요 <small>하루 전 전화</small></button>
+   <button type="button" aria-pressed="false" data-k="deliver">배달해 주세요 <small>3km 안 5,000원</small></button>
+  </div>
+ </section>
+
+ <section class="memo" aria-labelledby="memot">
+  <span class="qno" id="memot">전화로 이렇게 말씀하세요</span>
+  <p id="memo"></p>
+  <div class="acts"><a class="btn btn-ink" href="tel:0000000000">전화 걸기</a><button type="button" class="btn btn-line" id="copy">문장 복사</button></div>
+  <p class="tip" id="tip">받는 분 이름과 카드에 쓸 말도 같이 알려 주세요.</p>
+ </section>
+
+ <details class="all"><summary>고르지 않고 가격만 볼게요</summary>
+  <ul><li><span>작은 꽃다발</span><b>30,000원</b></li><li><span>보통 꽃다발</span><b>50,000원</b></li><li><span>큰 꽃다발</span><b>80,000원</b></li><li><span>축하 꽃병</span><b>70,000원부터</b></li><li><span>한 송이 포장</span><b>4,000원부터</b></li><li><span>동네 배달(3km 안)</span><b>5,000원</b></li></ul>
+ </details>
+
+ <section class="visit" aria-label="가게 정보">
+  <dl><dt>주소</dt><dd>인천 서구 가상로 34, 1층 (주홍 차양)</dd><dt>영업</dt><dd>화~일 10:00~20:00, 월요일 쉼</dd><dt>주문</dt><dd>전화로만 받아요. 바쁜 시간엔 문자 남겨 주시면 다시 걸어요.</dd></dl>
+ </section>
+
+ <footer>모란꽃방은 동네웹공방이 AI 도구로 만든 가상 꽃집 예시입니다. 사진: Unsplash</footer>
+</main>
+<nav class="bar" aria-label="빠른 연락"><div class="row"><a href="tel:0000000000">전화 주문</a><a href="https://map.kakao.com/">길찾기</a></div><small>인천 서구 가상로 34 · 1층 주홍 차양</small></nav>
+<script>
+(function(){
+var WHO={
+ parent:{to:'부모님께 드릴',name:'장미 꽃다발',desc:'카네이션보다 오래가는 장미와 리시안셔스로 묶어요.',pic:'3',alt:'분홍 장미와 리시안셔스를 섞은 꽃다발',opts:[['작게',30000],['보통',50000],['크게',80000]],def:1},
+ love:{to:'연인·친구에게 줄',name:'한 손 꽃다발',desc:'손에 쥐기 좋은 크기로, 종이 포장에 리본 하나.',pic:'1',alt:'흰 꽃을 종이에 싼 꽃다발을 손에 든 모습',opts:[['작게',30000],['보통',50000],['크게',80000]],def:0},
+ shop:{to:'개업 선물로 보낼',name:'축하 꽃병',desc:'계산대에 두기 좋은 유리병 꽃꽂이예요. 리본 문구는 전화로 받아요.',pic:'2',alt:'유리병에 꽂은 주황 꽃',opts:[['기본',70000],['크게',120000]],def:0},
+ me:{to:'제가 볼',name:'오늘 들어온 꽃',desc:'그날 들어온 꽃 중에 골라 한 송이부터 싸 드려요.',pic:'4',alt:'유리병에 꽂은 흰 양귀비',opts:[['한 송이',4000],['한 줌',15000]],def:0}
+};
+var WHEN={today:['오늘 찾으러 갈게요','찾으러 가기 2시간 전에 전화 주세요.'],later:['다른 날 찾으러 갈게요','받으실 날 하루 전까지 전화 주세요.'],deliver:['배달해 주세요','3km 안은 배달비 5,000원이 더해져요. 받는 곳 주소를 알려 주세요.']};
+var st={who:'parent',opt:1,when:'today'};
+var $=function(i){return document.getElementById(i)},won=function(n){return n.toLocaleString('ko-KR')+'원'};
+function press(box,el){box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===el)})}
+function drawOpts(){var w=WHO[st.who],o=$('opts');o.innerHTML='';w.opts.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===st.opt);b.innerHTML=x[0]+'<b>'+won(x[1])+'</b>';b.onclick=function(){st.opt=i;press(o,b);draw()};o.appendChild(b)})}
+function draw(){var w=WHO[st.who],x=w.opts[st.opt],d=WHEN[st.when];
+ $('name').textContent=w.name;$('desc').textContent=w.desc;$('price').textContent=won(x[1])+(st.when==='deliver'?' + 배달 5,000원':'');
+ var p=$('pic');if(p.getAttribute('src')!=='img/florist/'+w.pic+'.jpg'){p.src='img/florist/'+w.pic+'.jpg';p.alt=w.alt}
+ var to=w.to;
+ $('memo').innerHTML=to+' <em>'+w.name+'</em>, '+x[0]+' '+won(x[1])+'짜리로 부탁드려요. <em>'+d[0]+'.</em>';
+ $('tip').textContent=d[1]+' 받는 분 이름과 카드에 쓸 말도 같이 알려 주세요.'}
+$('who').querySelectorAll('button').forEach(function(b){b.onclick=function(){st.who=b.dataset.k;st.opt=WHO[st.who].def;press($('who'),b);drawOpts();draw()}});
+$('when').querySelectorAll('button').forEach(function(b){b.onclick=function(){st.when=b.dataset.k;press($('when'),b);draw()}});
+$('copy').onclick=function(){var t=$('memo').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('copy').textContent='복사했어요'},function(){$('copy').textContent='길게 눌러 복사'})};
+drawOpts();draw();
+})();
+</script>
+</body></html>

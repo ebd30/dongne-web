@@ -23,3 +23,9 @@
 | samples/img/class/1.jpg | https://unsplash.com/photos/1609881583302-61548332039c (images.unsplash.com/photo-1609881583302-61548332039c) |
 | samples/img/class/2.jpg | https://unsplash.com/photos/1607556671927-78a6605e290b (images.unsplash.com/photo-1607556671927-78a6605e290b) |
 | samples/img/class/3.jpg | https://unsplash.com/photos/1590422749897-47036da0b0ff (images.unsplash.com/photo-1590422749897-47036da0b0ff) |
+| samples/img/florist/1.jpg | https://unsplash.com/photos/1523694576729-dc99e9c0f9b4 (images.unsplash.com/photo-1523694576729-dc99e9c0f9b4) |
+| samples/img/florist/2.jpg | https://unsplash.com/photos/1603178455924-ef33372953bb (images.unsplash.com/photo-1603178455924-ef33372953bb) |
+| samples/img/florist/3.jpg | https://unsplash.com/photos/1572454591674-2739f30d8c40 (images.unsplash.com/photo-1572454591674-2739f30d8c40) |
+| samples/img/florist/4.jpg | https://unsplash.com/photos/1587317996237-eddd7e834d84 (images.unsplash.com/photo-1587317996237-eddd7e834d84) |
+| samples/img/florist/5.jpg | https://unsplash.com/photos/1622658641558-235f26dd270b (images.unsplash.com/photo-1622658641558-235f26dd270b) |
+| samples/img/florist/6.jpg | https://unsplash.com/photos/1497276236755-0f85ba99a126 (images.unsplash.com/photo-1497276236755-0f85ba99a126) |
