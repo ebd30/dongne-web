@@ -31,3 +31,9 @@
 | samples/img/florist/6.jpg | https://unsplash.com/photos/1497276236755-0f85ba99a126 (images.unsplash.com/photo-1497276236755-0f85ba99a126) |
 | samples/img/laundry/1.jpg | https://unsplash.com/photos/1765015981416-22180f61400a (images.unsplash.com/photo-1765015981416-22180f61400a) |
 | samples/img/laundry/2.jpg | https://unsplash.com/photos/1765015981399-8d024b928fb2 (images.unsplash.com/photo-1765015981399-8d024b928fb2) |
+| samples/img/bbq/2.jpg | https://unsplash.com/photos/1709433420601-6e473136571b (images.unsplash.com/photo-1709433420601-6e473136571b) |
+| samples/img/bbq/3.jpg | https://unsplash.com/photos/1773903447504-7408156f5502 (images.unsplash.com/photo-1773903447504-7408156f5502) |
+| samples/img/bbq/4.jpg | https://unsplash.com/photos/1772498181580-068f0744ad17 (images.unsplash.com/photo-1772498181580-068f0744ad17) |
+| samples/img/bbq/5.jpg | https://unsplash.com/photos/1759150595639-d128196ab6b3 (images.unsplash.com/photo-1759150595639-d128196ab6b3) |
+| samples/img/bbq/6.jpg | https://unsplash.com/photos/1709433421859-2ecb831b6eb3 (images.unsplash.com/photo-1709433421859-2ecb831b6eb3) |
+| samples/img/bbq/7.jpg | https://unsplash.com/photos/1548150914-c9f19106dbf6 (images.unsplash.com/photo-1548150914-c9f19106dbf6) |
